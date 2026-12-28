@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0c0f14;
+  color: #f5efe6;
+  font-family: var(--font-sans);
+}
+
+/* Custom MapLibre overrides for luxury dark karst aesthetic */
+.maplibregl-ctrl-group {
+  background: rgba(15, 19, 27, 0.84) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 222, 179, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-ctrl-group button {
+  width: 38px !important;
+  height: 38px !important;
+  border-color: rgba(245, 222, 179, 0.1) !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(92%) sepia(12%) saturate(350%) hue-rotate(340deg) brightness(102%);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(12, 15, 20, 0.65) !important;
+  color: rgba(245, 239, 230, 0.55) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: rgba(251, 191, 36, 0.75) !important;
+}
+
+/* Voice equalizer animation (only active during listening / speaking) */
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
+
+/* Subtle custom scrollbars for dark glass panels */
+.dark-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.dark-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 222, 179, 0.18);
+  border-radius: 9999px;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.38);
+}
+
+/* Lightweight GPU-composited Glow & Pulse markers for Firebase, Featured & Custom pins */
+/* CRITICAL: Never apply position, transform, animation, or contain to the outer .maplibregl-marker element! */
+@keyframes dv-pin-ripple {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.78;
+  }
+  75% {
+    transform: translate3d(0, 0, 0) scale(2.2);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(2.45);
+    opacity: 0;
+  }
+}
+
+.dv-marker-shell {
+  width: 34px;
+  height: 34px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dv-marker-shell:hover,
+.dv-marker-shell.dv-pin-tapped {
+  z-index: 45 !important;
+}
+
+.dv-marker-shell.dv-pin-active {
+  z-index: 40 !important;
+}
+
+.dv-pin-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+
+.dv-glow-ripple {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.24);
+  animation: dv-pin-ripple 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.dv-pin-gold .dv-glow-ripple {
+  border-color: #f59e0b;
+  background: rgba(255, 115, 29, 0.24);
+}
+
+.dv-pin-cyan .dv-glow-ripple {
+  border-color: #22d3ee;
+  background: rgba(6, 182, 212, 0.22);
+}
+
+.dv-glow-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dv-pin-gold .dv-glow-core {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 52%, #ff5722 100%);
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.4),
+    0 0 12px rgba(245, 158, 11, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.dv-pin-cyan .dv-glow-core {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 52%, #0284c7 100%);
+  box-shadow:
+    0 0 0 2px rgba(34, 211, 238, 0.38),
+    0 0 12px rgba(6, 182, 212, 0.82),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.dv-marker-shell:hover .dv-glow-core,
+.dv-marker-shell.dv-pin-tapped .dv-glow-core,
+.dv-marker-shell.dv-pin-active .dv-glow-core {
+  transform: scale(1.18);
+}
+
+/* Compact floating label positioned inside .dv-pin-inner so outer marker box stays strictly 34x34 centered on [lng, lat] */
+.dv-pin-label-wrap {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translate3d(-50%, 4px, 0) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+
+.dv-zoom-near .dv-pin-label-wrap,
+.dv-marker-shell:hover .dv-pin-label-wrap,
+.dv-marker-shell.dv-pin-tapped .dv-pin-label-wrap,
+.dv-marker-shell.dv-pin-active .dv-pin-label-wrap {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.dv-marker-shell.dv-pin-tapped .dv-pin-label-wrap,
+.dv-marker-shell.dv-pin-active .dv-pin-label-wrap {
+  pointer-events: auto;
+}
+
+.dv-pin-route-btn {
+  display: none;
+}
+
+.dv-marker-shell.dv-pin-tapped .dv-pin-route-btn {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voice-bar,
+  .dv-glow-ripple {
+    animation: none !important;
+  }
+
+  .dv-glow-ripple {
+    transform: scale(1.45);
+    opacity: 0.34;
+  }
+}

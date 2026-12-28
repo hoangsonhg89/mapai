@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0c0f14"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="4"/>
+  <!-- Sun / Lantern Glow -->
+  <circle cx="256" cy="186" r="56" fill="#f59e0b" fill-opacity="0.2"/>
+  <circle cx="256" cy="186" r="32" fill="#fbbf24"/>
+  <!-- Karst Limestone Peaks -->
+  <path d="M76 376 L176 218 L244 316 L312 194 L436 376 Z" fill="#1b2230" stroke="#f5efe6" stroke-opacity="0.22" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 376 L214 252 L288 332 L348 236 L422 376 Z" fill="#121722"/>
+  <!-- Glowing Winding Mountain Pass Route -->
+  <path d="M148 386 C192 356, 224 358, 256 326 C288 294, 316 300, 356 266" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/>
+  <path d="M148 386 C192 356, 224 358, 256 326 C288 294, 316 300, 356 266" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="356" cy="266" r="14" fill="#0c0f14" stroke="#fbbf24" stroke-width="7"/>
+</svg>

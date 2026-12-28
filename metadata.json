@@ -1,0 +1,6 @@
+{
+  "name": "Đồng Văn Guide",
+  "description": "Trợ lý Bản đồ Du lịch Tương tác Cao Nguyên Đá Đồng Văn tích hợp AI giọng nói và chỉ đường 3D thời gian thực.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
